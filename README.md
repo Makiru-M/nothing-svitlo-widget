@@ -16,12 +16,11 @@ A native 4×2 Android home screen widget in the **Nothing OS** style for trackin
 - **Local notifications:** alerts 15 minutes before outages, possible outages (`Possible outage in 15 min`), and power restoration, plus alerts when today's or tomorrow's schedule changes.
 - **Background sync:** updates automatically every 30 minutes via `WorkManager`. If fetching fails, the widget displays a clean error state with a `RETRY` button.
 
-## Get the APK (GitHub Actions)
+## Get the APK
 No local Android Studio installation is required:
-1. Open the **Actions** tab → **Build Android APK**.
-2. Select the latest successful run on `main`.
-3. Download the **`nothing-svitlo-widget-debug-apk`** artifact (`app-debug.apk`).
-4. Install the APK on your Nothing Phone and add **Svitlo Widget (4×2)** to your home screen.
+1. Open the **Releases** page and download the latest `nothing-svitlo-widget-v*.apk`.
+2. Alternatively, open the **Actions** tab → **Build Android APK**, select the latest run on `main`, and download the **`nothing-svitlo-widget-debug-apk`** artifact (`app-debug.apk`).
+3. Install the APK on your Nothing Phone and add **Svitlo Widget (4×2)** to your home screen.
 
 ## Run Core Tests Locally
 Requires JDK 17 (Android SDK is not needed for `:core`):
