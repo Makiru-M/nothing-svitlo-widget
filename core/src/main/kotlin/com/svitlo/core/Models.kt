@@ -47,7 +47,15 @@ data class RegionSchedule(
     val lastUpdatedIso: String,
     val todayEpochSeconds: Long,
     val queuesByDay: Map<Long, Map<String, DaySchedule>>,
-)
+) {
+    fun availableQueues(): List<String> {
+        val raw = queuesByDay[todayEpochSeconds]?.keys
+            ?: queuesByDay.values.firstOrNull()?.keys
+            ?: return QueueCycler.ALL_QUEUES
+        val sorted = QueueCycler.sortQueues(raw)
+        return sorted.ifEmpty { QueueCycler.ALL_QUEUES }
+    }
+}
 
 data class PowerStatus(
     val currentState: SlotState,
@@ -55,6 +63,7 @@ data class PowerStatus(
     val countdownLabel: String,
     val nextChangeEpochMillis: Long?,
     val currentSlotIndex: Int,
+    val nextActionPrefix: String? = null,
 )
 
 data class ScheduledAlert(

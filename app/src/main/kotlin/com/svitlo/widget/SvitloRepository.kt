@@ -2,15 +2,14 @@ package com.svitlo.widget
 
 import android.content.Context
 import com.svitlo.core.NotificationPlanner
+import com.svitlo.core.QueueCycler
+import com.svitlo.core.RegionCatalog
 import com.svitlo.core.RegionSchedule
 import com.svitlo.core.ScheduleParser
 import java.net.HttpURLConnection
 import java.net.URL
 
 object SvitloRepository {
-    const val DATA_URL =
-        "https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Chernihivoblenergo.json"
-
     sealed interface FetchResult {
         data class Success(val schedule: RegionSchedule) : FetchResult
         data class Failure(val message: String) : FetchResult
@@ -18,8 +17,9 @@ object SvitloRepository {
 
     fun fetchAndProcess(context: Context): FetchResult {
         val prefs = SvitloPrefs(context)
+        val region = RegionCatalog.findById(prefs.selectedRegionId)
         val rawJson = try {
-            downloadText(DATA_URL)
+            downloadText(region.dataUrl)
         } catch (e: Exception) {
             val message = e.message?.take(60) ?: "Network error"
             prefs.lastError = message
@@ -33,6 +33,9 @@ object SvitloRepository {
             prefs.lastError = message
             return FetchResult.Failure(message)
         }
+
+        val normalizedQueue = QueueCycler.normalizeQueue(prefs.selectedQueue, current.availableQueues())
+        prefs.selectedQueue = normalizedQueue
 
         val previous = prefs.lastRawJsonForDiff?.let {
             runCatching { ScheduleParser.parse(it) }.getOrNull()

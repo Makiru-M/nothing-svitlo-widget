@@ -135,4 +135,16 @@ class StatusCalculatorTest {
         )
         assertEquals("03:30–10:30, 14:00–14:30?, 21:00–24:00", StatusCalculator.formatUpcomingIntervals(intervals, 0))
     }
+
+    @Test
+    fun `computes next 30-minute slot boundary in Europe_Kyiv`() {
+        assertEquals(
+            epochMillis("2026-12-29T12:30:00"),
+            StatusCalculator.nextSlotBoundaryEpochMillis(epochMillis("2026-12-29T12:12:00")),
+        )
+        assertEquals(
+            epochMillis("2026-12-29T13:00:00"),
+            StatusCalculator.nextSlotBoundaryEpochMillis(epochMillis("2026-12-29T12:45:00")),
+        )
+    }
 }

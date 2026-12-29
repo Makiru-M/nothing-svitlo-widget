@@ -6,10 +6,12 @@ import android.appwidget.AppWidgetProvider
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
+import android.os.SystemClock
 import android.view.View
 import android.widget.RemoteViews
 import com.svitlo.core.DayTab
 import com.svitlo.core.QueueCycler
+import com.svitlo.core.RegionCatalog
 import com.svitlo.core.ScheduleParser
 import com.svitlo.core.SlotState
 import com.svitlo.core.WidgetStateMapper
@@ -28,7 +30,9 @@ class SvitloWidgetProvider : AppWidgetProvider() {
         val prefs = SvitloPrefs(context)
         when (intent.action) {
             ACTION_CYCLE_QUEUE -> {
-                val next = QueueCycler.nextQueue(prefs.selectedQueue)
+                val schedule = prefs.lastRawJsonForDiff?.let { runCatching { ScheduleParser.parse(it) }.getOrNull() }
+                val available = schedule?.availableQueues() ?: QueueCycler.ALL_QUEUES
+                val next = QueueCycler.nextQueue(prefs.selectedQueue, available)
                 prefs.selectedQueue = next
                 renderFromCurrentOrRefresh(context)
             }
@@ -101,8 +105,17 @@ class SvitloWidgetProvider : AppWidgetProvider() {
                 )
             }
 
+            val region = RegionCatalog.findById(prefs.selectedRegionId)
+            val openAppIntent = PendingIntent.getActivity(
+                context,
+                5,
+                Intent(context, MainActivity::class.java),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+
             for (id in ids) {
                 val views = RemoteViews(context.packageName, layoutId)
+                views.setOnClickPendingIntent(R.id.btn_region, openAppIntent)
                 views.setOnClickPendingIntent(R.id.btn_queue, broadcastIntent(context, ACTION_CYCLE_QUEUE, 1))
                 views.setOnClickPendingIntent(R.id.btn_day, broadcastIntent(context, ACTION_TOGGLE_DAY, 2))
                 views.setOnClickPendingIntent(R.id.btn_refresh, broadcastIntent(context, ACTION_REFRESH, 3))
@@ -126,14 +139,25 @@ class SvitloWidgetProvider : AppWidgetProvider() {
                             )
                         }
                         views.setTextColor(R.id.tv_status, statusColor)
-                        views.setTextViewText(R.id.tv_countdown, uiState.status.countdownLabel)
+
+                        val nextChange = uiState.status.nextChangeEpochMillis
+                        val prefix = uiState.status.nextActionPrefix
+                        if (nextChange != null && prefix != null && nextChange > System.currentTimeMillis()) {
+                            val base = SystemClock.elapsedRealtime() + (nextChange - System.currentTimeMillis())
+                            views.setViewVisibility(R.id.chrono_countdown, View.VISIBLE)
+                            views.setViewVisibility(R.id.tv_countdown_static, View.GONE)
+                            views.setChronometerCountDown(R.id.chrono_countdown, true)
+                            views.setChronometer(R.id.chrono_countdown, base, "$prefix in %s", true)
+                        } else {
+                            views.setViewVisibility(R.id.chrono_countdown, View.GONE)
+                            views.setViewVisibility(R.id.tv_countdown_static, View.VISIBLE)
+                            views.setTextViewText(R.id.tv_countdown_static, uiState.status.countdownLabel)
+                        }
+
+                        views.setTextViewText(R.id.btn_region, region.shortCode)
                         views.setTextViewText(R.id.btn_queue, uiState.queueBadge)
 
-                        val dayLabel = when {
-                            uiState.selectedDay == DayTab.TOMORROW -> "TMRW"
-                            !uiState.tomorrowAvailable -> "TODAY"
-                            else -> "TODAY"
-                        }
+                        val dayLabel = if (uiState.selectedDay == DayTab.TOMORROW) "TMRW" else "TODAY"
                         views.setTextViewText(R.id.btn_day, dayLabel)
                         views.setTextViewText(R.id.tv_intervals, uiState.intervalsSummary)
                         views.setTextViewText(R.id.btn_refresh, uiState.updatedLabel)
@@ -149,11 +173,18 @@ class SvitloWidgetProvider : AppWidgetProvider() {
                     is WidgetUiState.Error -> {
                         views.setViewVisibility(R.id.content_container, View.GONE)
                         views.setViewVisibility(R.id.error_container, View.VISIBLE)
-                        views.setTextViewText(R.id.tv_error_message, "${uiState.queueBadge} · ${uiState.message}")
+                        views.setTextViewText(
+                            R.id.tv_error_message,
+                            "${region.name} · ${uiState.queueBadge} · ${uiState.message}",
+                        )
                     }
                 }
 
                 manager.updateAppWidget(id, views)
+            }
+
+            if (uiState is WidgetUiState.Content) {
+                WidgetTickScheduler.scheduleNextTick(context, uiState.status.nextChangeEpochMillis)
             }
         }
 

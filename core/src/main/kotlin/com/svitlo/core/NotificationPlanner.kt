@@ -9,7 +9,7 @@ object NotificationPlanner {
         nowEpochMillis: Long,
         leadTimeMinutes: Int = 15,
     ): List<ScheduledAlert> {
-        val normalizedQueue = QueueCycler.normalizeQueue(queueKey)
+        val normalizedQueue = QueueCycler.normalizeQueue(queueKey, schedule.availableQueues())
         val badge = QueueCycler.formatBadge(normalizedQueue)
         val leadMillis = leadTimeMinutes * 60_000L
 
@@ -74,7 +74,7 @@ object NotificationPlanner {
         queueKey: String,
     ): ScheduledAlert? {
         if (previous == null) return null
-        val normalizedQueue = QueueCycler.normalizeQueue(queueKey)
+        val normalizedQueue = QueueCycler.normalizeQueue(queueKey, current.availableQueues())
 
         val prevToday = previous.queuesByDay[previous.todayEpochSeconds]?.get(normalizedQueue)?.slots
         val currToday = current.queuesByDay[current.todayEpochSeconds]?.get(normalizedQueue)?.slots

@@ -6,6 +6,7 @@ import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.ExistingWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.OneTimeWorkRequestBuilder
+import androidx.work.OutOfQuotaPolicy
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
@@ -39,7 +40,9 @@ class ScheduleSyncWorker(
         }
 
         fun enqueueNow(context: Context) {
-            val request = OneTimeWorkRequestBuilder<ScheduleSyncWorker>().build()
+            val request = OneTimeWorkRequestBuilder<ScheduleSyncWorker>()
+                .setExpedited(OutOfQuotaPolicy.RUN_AS_NON_EXPEDITED_WORK_REQUEST)
+                .build()
             WorkManager.getInstance(context)
                 .enqueueUniqueWork(ONETIME_NAME, ExistingWorkPolicy.REPLACE, request)
         }

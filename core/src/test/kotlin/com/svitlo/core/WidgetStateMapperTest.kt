@@ -84,4 +84,24 @@ class WidgetStateMapperTest {
         assertEquals("Q 3.2", error.queueBadge)
         assertEquals("No connection", error.message)
     }
+
+    @Test
+    fun `formats Baskerville lastUpdated format and dynamic queues`() {
+        val today = epochSeconds("2026-12-29")
+        val slots = List(48) { SlotState.ON }
+        val schedule = RegionSchedule(
+            regionId = "dnipro",
+            lastUpdatedIso = "12/29/2026 17:41:07",
+            todayEpochSeconds = today,
+            queuesByDay = mapOf(today to mapOf("GPV18.1" to DaySchedule(today, slots))),
+        )
+        val state = WidgetStateMapper.toContentState(
+            schedule = schedule,
+            queueKey = "GPV18.1",
+            selectedDay = DayTab.TODAY,
+            nowEpochMillis = epochMillis("2026-12-29T18:00:00"),
+        )
+        assertEquals("Q 18.1", state.queueBadge)
+        assertEquals("UPD 17:41", state.updatedLabel)
+    }
 }

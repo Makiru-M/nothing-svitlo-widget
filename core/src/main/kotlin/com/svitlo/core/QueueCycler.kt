@@ -10,17 +10,41 @@ object QueueCycler {
         "GPV6.1", "GPV6.2",
     )
 
-    fun normalizeQueue(queueKey: String?): String =
-        if (queueKey != null && queueKey in ALL_QUEUES) queueKey else ALL_QUEUES.first()
+    private val QUEUE_REGEX = Regex("""^GPV(\d+)(?:\.(\d+))?$""")
 
-    fun nextQueue(current: String): String {
-        val normalized = normalizeQueue(current)
-        val index = ALL_QUEUES.indexOf(normalized)
-        return ALL_QUEUES[(index + 1) % ALL_QUEUES.size]
+    fun sortQueues(queues: Collection<String>): List<String> =
+        queues.sortedWith(
+            compareBy(
+                { key -> QUEUE_REGEX.matchEntire(key)?.groupValues?.get(1)?.toIntOrNull() ?: Int.MAX_VALUE },
+                { key -> QUEUE_REGEX.matchEntire(key)?.groupValues?.get(2)?.toIntOrNull() ?: 0 },
+                { key -> key },
+            ),
+        )
+
+    fun normalizeQueue(
+        queueKey: String?,
+        availableQueues: List<String> = ALL_QUEUES,
+    ): String {
+        val pool = if (availableQueues.isNotEmpty()) availableQueues else ALL_QUEUES
+        return if (queueKey != null && queueKey in pool) queueKey else pool.first()
+    }
+
+    fun nextQueue(
+        current: String,
+        availableQueues: List<String> = ALL_QUEUES,
+    ): String {
+        val pool = if (availableQueues.isNotEmpty()) availableQueues else ALL_QUEUES
+        val normalized = normalizeQueue(current, pool)
+        val index = pool.indexOf(normalized)
+        return pool[(index + 1) % pool.size]
     }
 
     fun formatBadge(queueKey: String): String {
-        val normalized = normalizeQueue(queueKey)
-        return "Q ${normalized.removePrefix("GPV")}"
+        val match = QUEUE_REGEX.matchEntire(queueKey)
+        return if (match != null) {
+            "Q ${queueKey.removePrefix("GPV")}"
+        } else {
+            "Q 1.1"
+        }
     }
 }

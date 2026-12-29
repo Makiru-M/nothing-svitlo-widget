@@ -40,8 +40,20 @@
                     android:shadowDy="1"
                     android:shadowRadius="2" />
 
+                <Chronometer
+                    android:id="@+id/chrono_countdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/glass_text_secondary"
+                    android:textSize="12sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/glass_text_shadow"
+                    android:shadowDy="1"
+                    android:shadowRadius="2"
+                    android:visibility="gone" />
+
                 <TextView
-                    android:id="@+id/tv_countdown"
+                    android:id="@+id/tv_countdown_static"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="Loading..."
@@ -52,6 +64,22 @@
                     android:shadowDy="1"
                     android:shadowRadius="2" />
             </LinearLayout>
+
+            <TextView
+                android:id="@+id/btn_region"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_pill_glass"
+                android:paddingLeft="8dp"
+                android:paddingRight="8dp"
+                android:paddingTop="5dp"
+                android:paddingBottom="5dp"
+                android:text="CN"
+                android:textColor="@color/glass_text_primary"
+                android:textSize="11sp"
+                android:fontFamily="monospace"
+                android:textStyle="bold"
+                android:layout_marginEnd="6dp" />
 
             <TextView
                 android:id="@+id/btn_queue"

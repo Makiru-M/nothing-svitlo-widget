@@ -1,10 +1,11 @@
-# Nothing OS Svitlo Widget (Chernihivoblenergo)
+# Nothing OS Svitlo Widget (Ukraine)
 
-A native 4×2 Android home screen widget in the **Nothing OS** style for tracking planned hourly power outages (GPV) in the Chernihiv region, with local notifications.
+A native 4×2 Android home screen widget in the **Nothing OS** style for tracking planned hourly power outages (GPV) across **21 Ukrainian regions**, with live countdown and local notifications.
 
-## Data Source
-- `https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Chernihivoblenergo.json`
-- Covers all 12 subqueues (`GPV1.1`–`GPV6.2`), parsed into 48 half-hour slots per day in `Europe/Kyiv`.
+## Data Sources
+- **12 regions** via `yaroslav2901/OE_OUTAGE_DATA`: Chernihiv, Cherkasy, Ivano-Frankivsk, Kharkiv, Khmelnytskyi, Lviv, Poltava, Rivne, Ternopil, Zakarpattia, Zaporizhzhia, Zhytomyr.
+- **9 regions** via `Baskerville42/outage-data-ua`: Kyiv, Kyiv Region, Dnipro, Odesa, Chernivtsi, Kirovohrad, Mykolaiv, Sumy, Volyn.
+- Dynamic queue parsing (including 12, 18, or 60 subqueues depending on region) into 48 half-hour slots per day in `Europe/Kyiv`.
 
 ## Features
 - **4×2 Nothing OS widget:** supports the **Nothing OS 5.0 frosted glass ("Lucent") style** (enabled by default) with adaptive light/dark translucency, subtle specular border, and legible text shadows — plus a **Glass / Classic** toggle inside the app. Uses Nothing Red (`#D71921`) for confirmed outages, amber accent for possible outages (`mfirst`/`msecond`), and monochrome for power on.

@@ -3,13 +3,18 @@ package com.svitlo.widget
 import android.content.Context
 import com.svitlo.core.DayTab
 import com.svitlo.core.QueueCycler
+import com.svitlo.core.RegionCatalog
 
 class SvitloPrefs(context: Context) {
     private val prefs = context.getSharedPreferences("svitlo_prefs", Context.MODE_PRIVATE)
 
+    var selectedRegionId: String
+        get() = RegionCatalog.findById(prefs.getString(KEY_REGION, RegionCatalog.DEFAULT_REGION_ID)).id
+        set(value) = prefs.edit().putString(KEY_REGION, RegionCatalog.findById(value).id).apply()
+
     var selectedQueue: String
-        get() = QueueCycler.normalizeQueue(prefs.getString(KEY_QUEUE, "GPV1.1"))
-        set(value) = prefs.edit().putString(KEY_QUEUE, QueueCycler.normalizeQueue(value)).apply()
+        get() = prefs.getString(KEY_QUEUE, QueueCycler.ALL_QUEUES.first()) ?: QueueCycler.ALL_QUEUES.first()
+        set(value) = prefs.edit().putString(KEY_QUEUE, value).apply()
 
     var selectedDay: DayTab
         get() = if (prefs.getString(KEY_DAY, DayTab.TODAY.name) == DayTab.TOMORROW.name) {
@@ -36,6 +41,7 @@ class SvitloPrefs(context: Context) {
         set(value) = prefs.edit().putString(KEY_LAST_ERROR, value).apply()
 
     private companion object {
+        const val KEY_REGION = "selected_region"
         const val KEY_QUEUE = "selected_queue"
         const val KEY_DAY = "selected_day"
         const val KEY_NOTIFICATIONS = "notifications_enabled"

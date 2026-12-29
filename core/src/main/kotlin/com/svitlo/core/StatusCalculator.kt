@@ -7,12 +7,23 @@ import kotlin.math.ceil
 object StatusCalculator {
     val KYIV_ZONE: ZoneId = ZoneId.of("Europe/Kyiv")
 
+    fun nextSlotBoundaryEpochMillis(nowEpochMillis: Long): Long {
+        val nowZoned = Instant.ofEpochMilli(nowEpochMillis).atZone(KYIV_ZONE)
+        val minute = nowZoned.minute
+        val nextBoundary = if (minute < 30) {
+            nowZoned.withMinute(30).withSecond(0).withNano(0)
+        } else {
+            nowZoned.plusHours(1).withMinute(0).withSecond(0).withNano(0)
+        }
+        return nextBoundary.toInstant().toEpochMilli()
+    }
+
     fun calculate(
         schedule: RegionSchedule,
         queueKey: String,
         nowEpochMillis: Long,
     ): PowerStatus {
-        val normalizedQueue = QueueCycler.normalizeQueue(queueKey)
+        val normalizedQueue = QueueCycler.normalizeQueue(queueKey, schedule.availableQueues())
         val nowZoned = Instant.ofEpochMilli(nowEpochMillis).atZone(KYIV_ZONE)
         val currentMinute = nowZoned.hour * 60 + nowZoned.minute
         val currentSlotIndex = (currentMinute / 30).coerceIn(0, 47)
@@ -77,6 +88,7 @@ object StatusCalculator {
             countdownLabel = countdownLabel,
             nextChangeEpochMillis = changeEpochMillis,
             currentSlotIndex = currentSlotIndex,
+            nextActionPrefix = actionWord,
         )
     }
 

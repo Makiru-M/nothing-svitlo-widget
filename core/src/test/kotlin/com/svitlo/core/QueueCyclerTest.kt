@@ -37,6 +37,20 @@ class QueueCyclerTest {
     @Test
     fun `formats queue badge as Q X_X`() {
         assertEquals("Q 2.1", QueueCycler.formatBadge("GPV2.1"))
+        assertEquals("Q 12", QueueCycler.formatBadge("GPV12"))
+        assertEquals("Q 18.1", QueueCycler.formatBadge("GPV18.1"))
         assertEquals("Q 1.1", QueueCycler.formatBadge("invalid"))
+    }
+
+    @Test
+    fun `sorts dynamic queues numerically`() {
+        assertEquals(
+            listOf("GPV1.1", "GPV2.1", "GPV10.1"),
+            QueueCycler.sortQueues(listOf("GPV10.1", "GPV2.1", "GPV1.1")),
+        )
+        assertEquals(
+            listOf("GPV1", "GPV2", "GPV12"),
+            QueueCycler.sortQueues(listOf("GPV12", "GPV2", "GPV1")),
+        )
     }
 }

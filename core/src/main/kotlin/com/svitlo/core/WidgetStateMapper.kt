@@ -1,10 +1,12 @@
 package com.svitlo.core
 
 import java.time.Instant
+import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
 object WidgetStateMapper {
     private val TIME_FMT: DateTimeFormatter = DateTimeFormatter.ofPattern("HH:mm")
+    private val BASKERVILLE_FMT: DateTimeFormatter = DateTimeFormatter.ofPattern("MM/dd/yyyy HH:mm:ss")
 
     fun toContentState(
         schedule: RegionSchedule,
@@ -12,7 +14,7 @@ object WidgetStateMapper {
         selectedDay: DayTab,
         nowEpochMillis: Long,
     ): WidgetUiState.Content {
-        val normalizedQueue = QueueCycler.normalizeQueue(queueKey)
+        val normalizedQueue = QueueCycler.normalizeQueue(queueKey, schedule.availableQueues())
         val badge = QueueCycler.formatBadge(normalizedQueue)
         val status = StatusCalculator.calculate(schedule, normalizedQueue, nowEpochMillis)
 
@@ -62,7 +64,12 @@ object WidgetStateMapper {
             val time = Instant.parse(lastUpdatedIso).atZone(StatusCalculator.KYIV_ZONE).toLocalTime()
             "UPD ${time.format(TIME_FMT)}"
         } catch (_: Exception) {
-            "UPD --:--"
+            try {
+                val time = LocalDateTime.parse(lastUpdatedIso, BASKERVILLE_FMT).toLocalTime()
+                "UPD ${time.format(TIME_FMT)}"
+            } catch (_: Exception) {
+                "UPD --:--"
+            }
         }
     }
 }
