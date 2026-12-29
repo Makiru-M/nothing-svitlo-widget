@@ -23,6 +23,10 @@ class SvitloPrefs(context: Context) {
         get() = prefs.getBoolean(KEY_NOTIFICATIONS, true)
         set(value) = prefs.edit().putBoolean(KEY_NOTIFICATIONS, value).apply()
 
+    var glassStyleEnabled: Boolean
+        get() = prefs.getBoolean(KEY_GLASS_STYLE, true)
+        set(value) = prefs.edit().putBoolean(KEY_GLASS_STYLE, value).apply()
+
     var lastRawJsonForDiff: String?
         get() = prefs.getString(KEY_LAST_JSON, null)
         set(value) = prefs.edit().putString(KEY_LAST_JSON, value).apply()
@@ -35,6 +39,7 @@ class SvitloPrefs(context: Context) {
         const val KEY_QUEUE = "selected_queue"
         const val KEY_DAY = "selected_day"
         const val KEY_NOTIFICATIONS = "notifications_enabled"
+        const val KEY_GLASS_STYLE = "glass_style_enabled"
         const val KEY_LAST_JSON = "last_raw_json"
         const val KEY_LAST_ERROR = "last_error"
     }

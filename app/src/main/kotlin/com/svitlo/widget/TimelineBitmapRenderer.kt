@@ -16,13 +16,21 @@ object TimelineBitmapRenderer {
         currentSlotIndex: Int?,
         widthPx: Int = 900,
         heightPx: Int = 100,
+        isGlass: Boolean = true,
     ): Bitmap {
         val bitmap = Bitmap.createBitmap(widthPx, heightPx, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(bitmap)
 
-        val colorOn = ContextCompat.getColor(context, R.color.slot_on)
-        val colorOff = ContextCompat.getColor(context, R.color.nothing_red)
-        val colorMaybe = ContextCompat.getColor(context, R.color.maybe_off)
+        val colorOn = ContextCompat.getColor(
+            context,
+            if (isGlass) R.color.glass_slot_on else R.color.slot_on,
+        )
+        val colorOff = if (isGlass) 0xEBD71921.toInt() else ContextCompat.getColor(context, R.color.nothing_red)
+        val colorMaybe = if (isGlass) {
+            (ContextCompat.getColor(context, R.color.maybe_off) and 0x00FFFFFF) or 0xD9000000.toInt()
+        } else {
+            ContextCompat.getColor(context, R.color.maybe_off)
+        }
         val colorText = ContextCompat.getColor(context, R.color.widget_text_secondary)
         val colorMarker = ContextCompat.getColor(context, R.color.widget_text_primary)
 
@@ -32,6 +40,7 @@ object TimelineBitmapRenderer {
         val gap = 4f
         val totalSlots = 48
         val segWidth = (widthPx - gap * (totalSlots - 1)) / totalSlots
+        val radius = if (isGlass) 6f else 5f
 
         for (i in 0 until totalSlots) {
             val state = slots.getOrElse(i) { SlotState.ON }
@@ -42,7 +51,7 @@ object TimelineBitmapRenderer {
             }
             val left = i * (segWidth + gap)
             val rect = RectF(left, barTop, left + segWidth, barBottom)
-            canvas.drawRoundRect(rect, 5f, 5f, paint)
+            canvas.drawRoundRect(rect, radius, radius, paint)
         }
 
         if (currentSlotIndex != null && currentSlotIndex in 0 until totalSlots) {

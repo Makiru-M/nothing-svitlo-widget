@@ -7,4 +7,14 @@
     <color name="nothing_red">#D71921</color>
     <color name="maybe_off">#FF8C42</color>
     <color name="slot_on">#2C2C2C</color>
+
+    <!-- Nothing OS 5.0 "Lucent" frosted glass palette (dark) -->
+    <color name="glass_bg_top">#9E1E1E1E</color>
+    <color name="glass_bg_bottom">#730B0B0B</color>
+    <color name="glass_sheen_top">#26FFFFFF</color>
+    <color name="glass_border">#3DFFFFFF</color>
+    <color name="glass_pill_bg">#24FFFFFF</color>
+    <color name="glass_pill_border">#33FFFFFF</color>
+    <color name="glass_slot_on">#42FFFFFF</color>
+    <color name="glass_text_shadow">#99000000</color>
 </resources>

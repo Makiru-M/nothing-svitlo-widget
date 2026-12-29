@@ -7,7 +7,7 @@ A native 4×2 Android home screen widget in the **Nothing OS** style for trackin
 - Covers all 12 subqueues (`GPV1.1`–`GPV6.2`), parsed into 48 half-hour slots per day in `Europe/Kyiv`.
 
 ## Features
-- **4×2 Nothing OS widget:** adaptive light/dark theme with Nothing Red (`#D71921`) for confirmed outages, amber accent for possible outages (`mfirst`/`msecond`), and monochrome for power on.
+- **4×2 Nothing OS widget:** supports the **Nothing OS 5.0 frosted glass ("Lucent") style** (enabled by default) with adaptive light/dark translucency, subtle specular border, and legible text shadows — plus a **Glass / Classic** toggle inside the app. Uses Nothing Red (`#D71921`) for confirmed outages, amber accent for possible outages (`mfirst`/`msecond`), and monochrome for power on.
 - **24-hour timeline:** 48-segment bar rendered on `Canvas` with a current-time marker and `00 / 06 / 12 / 18 / 24` labels.
 - **Interactive controls directly on the widget:**
   - Tap the queue badge (`Q 1.1`) to cycle through `1.1 → 1.2 → ... → 6.2 → 1.1`.

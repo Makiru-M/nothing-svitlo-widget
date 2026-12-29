@@ -65,12 +65,29 @@ class SvitloWidgetProvider : AppWidgetProvider() {
         const val ACTION_TOGGLE_DAY = "com.svitlo.widget.ACTION_TOGGLE_DAY"
         const val ACTION_REFRESH = "com.svitlo.widget.ACTION_REFRESH"
 
+        fun refreshDisplayFromCache(context: Context) {
+            val prefs = SvitloPrefs(context)
+            if (prefs.lastError != null) {
+                updateAllWidgets(context, SvitloRepository.FetchResult.Failure(prefs.lastError!!))
+                return
+            }
+            val raw = prefs.lastRawJsonForDiff
+            val schedule = raw?.let { runCatching { ScheduleParser.parse(it) }.getOrNull() }
+            if (schedule != null) {
+                updateAllWidgets(context, SvitloRepository.FetchResult.Success(schedule))
+            } else {
+                ScheduleSyncWorker.enqueueNow(context)
+            }
+        }
+
         fun updateAllWidgets(context: Context, result: SvitloRepository.FetchResult) {
             val manager = AppWidgetManager.getInstance(context)
             val ids = manager.getAppWidgetIds(ComponentName(context, SvitloWidgetProvider::class.java))
             if (ids.isEmpty()) return
 
             val prefs = SvitloPrefs(context)
+            val isGlass = prefs.glassStyleEnabled
+            val layoutId = if (isGlass) R.layout.widget_svitlo_glass else R.layout.widget_svitlo
             val uiState: WidgetUiState = when (result) {
                 is SvitloRepository.FetchResult.Success -> WidgetStateMapper.toContentState(
                     schedule = result.schedule,
@@ -85,7 +102,7 @@ class SvitloWidgetProvider : AppWidgetProvider() {
             }
 
             for (id in ids) {
-                val views = RemoteViews(context.packageName, R.layout.widget_svitlo)
+                val views = RemoteViews(context.packageName, layoutId)
                 views.setOnClickPendingIntent(R.id.btn_queue, broadcastIntent(context, ACTION_CYCLE_QUEUE, 1))
                 views.setOnClickPendingIntent(R.id.btn_day, broadcastIntent(context, ACTION_TOGGLE_DAY, 2))
                 views.setOnClickPendingIntent(R.id.btn_refresh, broadcastIntent(context, ACTION_REFRESH, 3))
@@ -119,6 +136,7 @@ class SvitloWidgetProvider : AppWidgetProvider() {
                             context = context,
                             slots = uiState.displayedSlots,
                             currentSlotIndex = uiState.currentSlotIndex,
+                            isGlass = isGlass,
                         )
                         views.setImageViewBitmap(R.id.iv_timeline, bitmap)
                     }

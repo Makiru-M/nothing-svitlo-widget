@@ -33,8 +33,15 @@ class MainActivity : AppCompatActivity() {
 
         tvStatus = findViewById(R.id.tv_app_status)
         btnQueue = findViewById(R.id.btn_app_cycle_queue)
+        val switchGlass = findViewById<Switch>(R.id.switch_glass_style)
         val switchNotifications = findViewById<Switch>(R.id.switch_notifications)
         val btnRefresh = findViewById<Button>(R.id.btn_app_refresh)
+
+        switchGlass.isChecked = prefs.glassStyleEnabled
+        switchGlass.setOnCheckedChangeListener { _, isChecked ->
+            prefs.glassStyleEnabled = isChecked
+            SvitloWidgetProvider.refreshDisplayFromCache(this)
+        }
 
         switchNotifications.isChecked = prefs.notificationsEnabled
         switchNotifications.setOnCheckedChangeListener { _, isChecked ->
