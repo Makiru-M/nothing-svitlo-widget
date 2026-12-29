@@ -8,13 +8,17 @@
     <color name="maybe_off">#FF8C42</color>
     <color name="slot_on">#2C2C2C</color>
 
-    <!-- Nothing OS 5.0 "Lucent" frosted glass palette (dark) -->
-    <color name="glass_bg_top">#9E1E1E1E</color>
-    <color name="glass_bg_bottom">#730B0B0B</color>
-    <color name="glass_sheen_top">#26FFFFFF</color>
-    <color name="glass_border">#3DFFFFFF</color>
-    <color name="glass_pill_bg">#24FFFFFF</color>
-    <color name="glass_pill_border">#33FFFFFF</color>
-    <color name="glass_slot_on">#42FFFFFF</color>
-    <color name="glass_text_shadow">#99000000</color>
+    <!-- Nothing OS 5.0 deep smoked glass palette (dark) -->
+    <color name="glass_bg_top">#B814141C</color>
+    <color name="glass_bg_bottom">#C80D0D14</color>
+    <color name="glass_border">#14FFFFFF</color>
+    <color name="glass_pill_bg">#40000000</color>
+    <color name="glass_pill_border">#1FFFFFFF</color>
+    <color name="glass_text_primary">#FFFFFF</color>
+    <color name="glass_text_secondary">#CCFFFFFF</color>
+    <color name="glass_outage_red">#FF2B33</color>
+    <color name="glass_maybe_off">#FFA048</color>
+    <color name="glass_slot_on">#24FFFFFF</color>
+    <color name="glass_timeline_label">#B3FFFFFF</color>
+    <color name="glass_text_shadow">#66000000</color>
 </resources>

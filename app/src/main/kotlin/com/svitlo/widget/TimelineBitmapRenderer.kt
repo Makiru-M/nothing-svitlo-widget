@@ -25,14 +25,22 @@ object TimelineBitmapRenderer {
             context,
             if (isGlass) R.color.glass_slot_on else R.color.slot_on,
         )
-        val colorOff = if (isGlass) 0xEBD71921.toInt() else ContextCompat.getColor(context, R.color.nothing_red)
-        val colorMaybe = if (isGlass) {
-            (ContextCompat.getColor(context, R.color.maybe_off) and 0x00FFFFFF) or 0xD9000000.toInt()
-        } else {
-            ContextCompat.getColor(context, R.color.maybe_off)
-        }
-        val colorText = ContextCompat.getColor(context, R.color.widget_text_secondary)
-        val colorMarker = ContextCompat.getColor(context, R.color.widget_text_primary)
+        val colorOff = ContextCompat.getColor(
+            context,
+            if (isGlass) R.color.glass_outage_red else R.color.nothing_red,
+        )
+        val colorMaybe = ContextCompat.getColor(
+            context,
+            if (isGlass) R.color.glass_maybe_off else R.color.maybe_off,
+        )
+        val colorText = ContextCompat.getColor(
+            context,
+            if (isGlass) R.color.glass_timeline_label else R.color.widget_text_secondary,
+        )
+        val colorMarker = ContextCompat.getColor(
+            context,
+            if (isGlass) R.color.glass_text_primary else R.color.widget_text_primary,
+        )
 
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.FILL }
         val barTop = 10f

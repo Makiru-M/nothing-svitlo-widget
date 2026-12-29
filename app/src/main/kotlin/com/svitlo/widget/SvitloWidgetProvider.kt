@@ -115,9 +115,15 @@ class SvitloWidgetProvider : AppWidgetProvider() {
 
                         views.setTextViewText(R.id.tv_status, uiState.status.statusLabel)
                         val statusColor = when (uiState.status.currentState) {
-                            SlotState.ON -> context.getColor(R.color.widget_text_primary)
-                            SlotState.OFF -> context.getColor(R.color.nothing_red)
-                            SlotState.MAYBE_OFF -> context.getColor(R.color.maybe_off)
+                            SlotState.ON -> context.getColor(
+                                if (isGlass) R.color.glass_text_primary else R.color.widget_text_primary,
+                            )
+                            SlotState.OFF -> context.getColor(
+                                if (isGlass) R.color.glass_outage_red else R.color.nothing_red,
+                            )
+                            SlotState.MAYBE_OFF -> context.getColor(
+                                if (isGlass) R.color.glass_maybe_off else R.color.maybe_off,
+                            )
                         }
                         views.setTextColor(R.id.tv_status, statusColor)
                         views.setTextViewText(R.id.tv_countdown, uiState.status.countdownLabel)

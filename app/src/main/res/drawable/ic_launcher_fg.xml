@@ -1,0 +1,14 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Crisp minimalist lightning bolt -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M58,24 L36,58 L52,58 L48,84 L72,48 L56,48 Z" />
+    <!-- Signature Nothing Red dot accent -->
+    <path
+        android:fillColor="#FF2B33"
+        android:pathData="M71,32 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+</vector>

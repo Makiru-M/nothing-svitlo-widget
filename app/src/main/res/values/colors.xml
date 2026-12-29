@@ -8,13 +8,17 @@
     <color name="maybe_off">#E67E22</color>
     <color name="slot_on">#D0D0CC</color>
 
-    <!-- Nothing OS 5.0 "Lucent" frosted glass palette (light) -->
-    <color name="glass_bg_top">#A6FFFFFF</color>
-    <color name="glass_bg_bottom">#78E8E8E4</color>
-    <color name="glass_sheen_top">#55FFFFFF</color>
-    <color name="glass_border">#88FFFFFF</color>
-    <color name="glass_pill_bg">#52FFFFFF</color>
-    <color name="glass_pill_border">#78FFFFFF</color>
-    <color name="glass_slot_on">#5C111111</color>
-    <color name="glass_text_shadow">#40FFFFFF</color>
+    <!-- Nothing OS 5.0 high-contrast glass palette (light) -->
+    <color name="glass_bg_top">#C8F7F7F5</color>
+    <color name="glass_bg_bottom">#D6EAEAE6</color>
+    <color name="glass_border">#22000000</color>
+    <color name="glass_pill_bg">#14000000</color>
+    <color name="glass_pill_border">#1F000000</color>
+    <color name="glass_text_primary">#0F0F0F</color>
+    <color name="glass_text_secondary">#B3111111</color>
+    <color name="glass_outage_red">#D71921</color>
+    <color name="glass_maybe_off">#D96B16</color>
+    <color name="glass_slot_on">#26000000</color>
+    <color name="glass_timeline_label">#99111111</color>
+    <color name="glass_text_shadow">#00000000</color>
 </resources>
