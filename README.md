@@ -1,26 +1,38 @@
 # Nothing OS Svitlo Widget (Chernihivoblenergo)
 
-Нативний Android-віджет 4x2 у стилі **Nothing OS** для відстеження графіків погодинних відключень (ГПВ) Чернігівобленерго з локальними сповіщеннями.
+A native 4×2 Android home screen widget in the **Nothing OS** style for tracking planned hourly power outages (GPV) in the Chernihiv region, with local notifications.
 
-## Джерело даних
+## Data Source
 - `https://raw.githubusercontent.com/yaroslav2901/OE_OUTAGE_DATA/main/data/Chernihivoblenergo.json`
-- Усі 12 підчерг (`GPV1.1`–`GPV6.2`), 48 півгодинних слотів на добу (`Europe/Kyiv`).
+- Covers all 12 subqueues (`GPV1.1`–`GPV6.2`), parsed into 48 half-hour slots per day in `Europe/Kyiv`.
 
-## Як отримати готовий `.apk` без Android Studio
-1. Створіть репозиторій на GitHub і запуште папку `E:\myWork\nothing-svitlo-widget` у гілку `main`.
-2. Відкрийте вкладку **Actions** → workflow **Build Android APK**.
-3. Після завершення збірки завантажте артефакт **`nothing-svitlo-widget-debug-apk`** (`app-debug.apk`).
-4. Встановіть APK на телефон Nothing і додайте віджет **Svitlo Widget (4×2)** на робочий стіл.
+## Features
+- **4×2 Nothing OS widget:** adaptive light/dark theme with Nothing Red (`#D71921`) for confirmed outages, amber accent for possible outages (`mfirst`/`msecond`), and monochrome for power on.
+- **24-hour timeline:** 48-segment bar rendered on `Canvas` with a current-time marker and `00 / 06 / 12 / 18 / 24` labels.
+- **Interactive controls directly on the widget:**
+  - Tap the queue badge (`Q 1.1`) to cycle through `1.1 → 1.2 → ... → 6.2 → 1.1`.
+  - Tap `TODAY` / `TMRW` to switch between today's and tomorrow's schedule.
+  - Tap `UPD HH:MM` (or `RETRY` on error) to force an immediate refresh.
+- **Local notifications:** alerts 15 minutes before outages, possible outages (`Possible outage in 15 min`), and power restoration, plus alerts when today's or tomorrow's schedule changes.
+- **Background sync:** updates automatically every 30 minutes via `WorkManager`. If fetching fails, the widget displays a clean error state with a `RETRY` button.
 
-## Локальна перевірка бізнес-логіки (`:core`)
+## Get the APK (GitHub Actions)
+No local Android Studio installation is required:
+1. Open the **Actions** tab → **Build Android APK**.
+2. Select the latest successful run on `main`.
+3. Download the **`nothing-svitlo-widget-debug-apk`** artifact (`app-debug.apk`).
+4. Install the APK on your Nothing Phone and add **Svitlo Widget (4×2)** to your home screen.
+
+## Run Core Tests Locally
+Requires JDK 17 (Android SDK is not needed for `:core`):
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Java\jdk-17"
 .\gradlew.bat :core:test --rerun-tasks
 ```
 
-## Налаштування сповіщень у Nothing OS
-У додатку створені два окремі системні канали Android:
-- **Outage Alerts** — за 15 хв до відключення, можливого відключення (`Possible outage`) і увімкнення світла.
-- **Schedule Updates** — коли змінюється графік на сьогодні або з'являється графік на завтра.
+## Notification Channels & Nothing Glyph
+The app registers two separate Android notification channels:
+- **Outage Alerts** (`IMPORTANCE_HIGH`) — 15-minute warnings before outages, possible outages, and power restoration.
+- **Schedule Updates** (`IMPORTANCE_DEFAULT`) — notified when today's or tomorrow's schedule changes.
 
-Для кожного каналу можна окремо налаштувати звук, DND та підсвітку **Nothing Glyph** у системних налаштуваннях сповіщень.
+Configure sound, Do Not Disturb (DND), and **Nothing Glyph** patterns independently for each channel in Android notification settings.
