@@ -1,0 +1,10 @@
+<resources>
+    <color name="widget_bg">#0F0F0F</color>
+    <color name="widget_border">#2B2B2B</color>
+    <color name="widget_pill_bg">#1F1F1F</color>
+    <color name="widget_text_primary">#F5F5F5</color>
+    <color name="widget_text_secondary">#9E9E9E</color>
+    <color name="nothing_red">#D71921</color>
+    <color name="maybe_off">#FF8C42</color>
+    <color name="slot_on">#2C2C2C</color>
+</resources>

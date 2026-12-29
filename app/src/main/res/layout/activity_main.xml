@@ -1,0 +1,69 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/widget_bg"
+    android:padding="20dp">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="SVITLO WIDGET"
+        android:textColor="@color/widget_text_primary"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:fontFamily="monospace"
+        android:letterSpacing="0.06" />
+
+    <TextView
+        android:id="@+id/tv_app_status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:text="Loading schedule..."
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="14sp"
+        android:fontFamily="monospace" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="QUEUE"
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="11sp"
+        android:fontFamily="monospace" />
+
+    <Button
+        android:id="@+id/btn_app_cycle_queue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Q 1.1 (TAP TO CHANGE)" />
+
+    <Switch
+        android:id="@+id/switch_notifications"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Outage &amp; schedule alerts"
+        android:textColor="@color/widget_text_primary"
+        android:fontFamily="monospace" />
+
+    <Button
+        android:id="@+id/btn_app_refresh"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="REFRESH NOW" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:text="Tip: configure sound, DND and Nothing Glyph separately for 'Outage Alerts' and 'Schedule Updates' in Android notification settings."
+        android:textColor="@color/widget_text_secondary"
+        android:textSize="12sp"
+        android:fontFamily="monospace" />
+
+</LinearLayout>
